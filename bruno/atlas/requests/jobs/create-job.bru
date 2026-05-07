@@ -1,0 +1,38 @@
+meta {
+  name: Create Job
+  type: http
+  seq: 1
+  tags: [
+    jobs
+    phase-1
+  ]
+}
+
+post {
+  url: {{BASE_URL}}/jobs
+  body: json
+  auth: none
+}
+
+headers {
+  content-type: application/json
+}
+
+body:json {
+  {
+    "type": "email_send",
+    "payload": {
+      "to": "dev@example.com",
+      "subject": "Hello from Atlas"
+    }
+  }
+}
+
+vars:pre-request {
+  BASE_URL: http://localhost:8080
+}
+
+docs {
+  Submit a job to the Atlas API.
+  Copy the `id` from the response into the status request.
+}

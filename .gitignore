@@ -1,0 +1,9 @@
+bin/
+dist/
+tmp/
+*.out
+coverage.txt
+coverage.out
+.DS_Store
+.env
+*.log

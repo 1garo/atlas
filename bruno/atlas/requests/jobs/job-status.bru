@@ -1,0 +1,23 @@
+meta {
+  name: Job Status
+  type: http
+  seq: 2
+  tags: [
+    jobs
+    phase-1
+  ]
+}
+
+get {
+  url: {{BASE_URL}}/jobs/{{job_id}}
+  body: none
+  auth: none
+}
+
+vars:pre-request {
+  job_id: 74ba9f6fced6adc5ddb9325e
+}
+
+docs {
+  Replace `{{job_id}}` with the id returned by the create job request.
+}

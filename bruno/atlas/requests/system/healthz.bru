@@ -1,0 +1,13 @@
+meta {
+  name: Healthz
+  type: http
+  seq: 10
+  tags: [
+    system
+  ]
+}
+
+get {
+  url: {{BASE_URL}}/healthz
+  auth: none
+}

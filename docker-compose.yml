@@ -1,0 +1,42 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+
+  api:
+    build:
+      context: .
+      dockerfile: deploy/docker/api.Dockerfile
+    environment:
+      HTTP_ADDR: ":8080"
+      REDIS_ADDR: "redis:6379"
+      REDIS_DB: "0"
+      REDIS_PASSWORD: ""
+      QUEUE_NAME: "atlas:jobs"
+    depends_on:
+      - redis
+    ports:
+      - "8080:8080"
+
+  worker:
+    build:
+      context: .
+      dockerfile: deploy/docker/worker.Dockerfile
+    environment:
+      REDIS_ADDR: "redis:6379"
+      REDIS_DB: "0"
+      REDIS_PASSWORD: ""
+      QUEUE_NAME: "atlas:jobs"
+      MAX_RETRIES: "3"
+      BACKOFF_BASE_MS: "500"
+      BACKOFF_MAX_MS: "5000"
+      RECLAIM_INTERVAL_MS: "1000"
+    depends_on:
+      - redis
+
+volumes:
+  redis-data:
