@@ -8,6 +8,7 @@ import (
 
 type Config struct {
 	HTTPAddr        string
+	MetricsAddr     string
 	RedisAddr       string
 	RedisPassword   string
 	RedisDB         int
@@ -16,11 +17,13 @@ type Config struct {
 	BackoffBase     time.Duration
 	BackoffMax      time.Duration
 	ReclaimInterval time.Duration
+	MetricsInterval time.Duration
 }
 
 func Load() Config {
 	return Config{
 		HTTPAddr:        getenv("HTTP_ADDR", ":8080"),
+		MetricsAddr:     getenv("METRICS_ADDR", ":9091"),
 		RedisAddr:       getenv("REDIS_ADDR", "127.0.0.1:6379"),
 		RedisPassword:   getenv("REDIS_PASSWORD", ""),
 		RedisDB:         getenvInt("REDIS_DB", 0),
@@ -29,6 +32,7 @@ func Load() Config {
 		BackoffBase:     getenvDurationMS("BACKOFF_BASE_MS", 500),
 		BackoffMax:      getenvDurationMS("BACKOFF_MAX_MS", 5000),
 		ReclaimInterval: getenvDurationMS("RECLAIM_INTERVAL_MS", 1000),
+		MetricsInterval: getenvDurationMS("METRICS_INTERVAL_MS", 5000),
 	}
 }
 

@@ -23,7 +23,7 @@ func main() {
 		DB:       cfg.RedisDB,
 	})
 	st := store.New(client, cfg.QueueName)
-	srv := api.New(st, cfg.HTTPAddr, logger)
+	srv := api.New(st, cfg.HTTPAddr, logger, cfg.MetricsInterval)
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()

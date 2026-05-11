@@ -39,16 +39,32 @@ func (s *Store) QueueKey() string {
 	return s.queueKey
 }
 
+func (s *Store) QueueDepth(ctx context.Context) (int64, error) {
+	return s.client.LLen(ctx, s.queueKey).Result()
+}
+
 func (s *Store) ProcessingKey() string {
 	return s.processingKey
+}
+
+func (s *Store) ProcessingDepth(ctx context.Context) (int64, error) {
+	return s.client.LLen(ctx, s.processingKey).Result()
 }
 
 func (s *Store) DelayedKey() string {
 	return s.delayedKey
 }
 
+func (s *Store) DelayedDepth(ctx context.Context) (int64, error) {
+	return s.client.ZCard(ctx, s.delayedKey).Result()
+}
+
 func (s *Store) DLQKey() string {
 	return s.dlqKey
+}
+
+func (s *Store) DLQDepth(ctx context.Context) (int64, error) {
+	return s.client.LLen(ctx, s.dlqKey).Result()
 }
 
 func (s *Store) JobKey(id string) string {

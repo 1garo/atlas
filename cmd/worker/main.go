@@ -29,6 +29,8 @@ func main() {
 		BackoffBase:     cfg.BackoffBase,
 		BackoffMax:      cfg.BackoffMax,
 		ReclaimInterval: cfg.ReclaimInterval,
+		MetricsAddr:     cfg.MetricsAddr,
+		MetricsInterval: cfg.MetricsInterval,
 	}, logger)
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)

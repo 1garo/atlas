@@ -2,8 +2,12 @@ bin/
 dist/
 tmp/
 .git/
+.agents/
+.codex/
 .plans/
 .cache/
 coverage.out
 coverage.txt
 *.log
+api
+worker

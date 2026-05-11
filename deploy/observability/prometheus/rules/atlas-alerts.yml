@@ -1,0 +1,38 @@
+groups:
+  - name: atlas-observability
+    rules:
+      - alert: AtlasRedisDown
+        expr: atlas_redis_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: Redis is unreachable from Atlas
+          description: Atlas monitoring has been unable to ping Redis.
+
+      - alert: AtlasDLQNotEmpty
+        expr: atlas_queue_depth{kind="dlq"} > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Atlas dead-letter queue is not empty
+          description: At least one job is currently parked in the DLQ.
+
+      - alert: AtlasQueueBacklogHigh
+        expr: atlas_queue_depth{kind="queued"} > 25
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Atlas queue backlog is growing
+          description: The queued job depth has exceeded the expected local demo threshold.
+
+      - alert: AtlasHighHTTP5xxRate
+        expr: sum(rate(atlas_http_requests_total{status=~"5.."}[5m])) > 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Atlas is returning server errors
+          description: One or more Atlas HTTP routes are returning 5xx responses.

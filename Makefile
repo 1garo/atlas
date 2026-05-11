@@ -4,7 +4,7 @@ GO ?= go
 APP_DIR := ./cmd
 BIN_DIR := ./bin
 
-.PHONY: all fmt test build run-api run-worker compose-up compose-down clean
+.PHONY: all fmt test build run-api run-worker compose-up compose-down clean smoke-phase2 demo-data
 
 all: test build
 
@@ -30,6 +30,12 @@ compose-up:
 
 compose-down:
 	docker compose down
+
+smoke-phase2:
+	sh scripts/smoke-phase2.sh
+
+demo-data:
+	sh scripts/demo-data.sh
 
 clean:
 	rm -rf $(BIN_DIR)
